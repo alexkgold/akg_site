@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import cover from '../assets/cover.jpg';
+import Base from '../layouts/Base.astro';
+import { links } from '../site';
+---
+
+<Base home>
+  <Fragment slot="header">
+    <h1>New technology only matters if people can use it.</h1>
+    <p>
+      I’m Alex Gold. I build and lead the teams that help people put it to work.
+    </p>
+    <p class="credential"><a href="/about/">Senior Director of Technical Solutions at Anaconda</a></p>
+    <a class="button" href={links.book}>Read my book for free</a>
+  </Fragment>
+
+  <section class="band split book">
+    <a class="cover" href={links.book} tabindex="-1" aria-hidden="true">
+      <Image src={cover} alt="" width={340} densities={[1, 2]} />
+    </a>
+    <div>
+      <h2>Learn what IT already knows.</h2>
+      <p>
+        <cite>DevOps for Data Science</cite> is my book for data scientists who need their work to run somewhere other than
+        their own laptop, and who need to get along with the people who run the servers.
+      </p>
+      <p><a href={links.book}>Read it free online, or find a print copy</a></p>
+    </div>
+  </section>
+
+  <section class="band raised">
+    <h2 class="big">
+      <span>I read the management books.</span>
+      It turned out management was a craft.
+    </h2>
+    <p>
+      <cite>Managing the First Year</cite> is an essay about my first 18 months running a data science team, including the
+      mistake that interrupted my honeymoon.
+    </p>
+    <p><a href="/mfy/">Read the essay</a></p>
+  </section>
+
+  <section class="band split even">
+    <h2>Teams need experts, not wizards.</h2>
+    <div>
+      <p>
+        I once built my team a clever set of tools that nobody used. This post is about what I should have built. The
+        examples are in R, but the lesson applies to any internal tool.
+      </p>
+      <p><a href="/posts/2020-12-02-practical-package-patterns/">Read the post</a></p>
+    </div>
+  </section>
+
+  <section class="band split even rust">
+    <h2>Everything you never wanted to know about auth</h2>
+    <div>
+      <p>A talk for people who would rather be doing anything else. R Gov, 2024.</p>
+      <p><a href="https://www.youtube.com/watch?v=GyWoiaAgsbU">Watch the talk</a></p>
+      <p><a href="/speaking/">See all talks</a></p>
+    </div>
+  </section>
+</Base>

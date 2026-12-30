@@ -1,0 +1,12 @@
+---
+// One line of the site's shared layout: a narrow label column beside the content.
+interface Props {
+  heading?: string;
+}
+const { heading } = Astro.props;
+---
+
+<section class="row">
+  <div class="row-label">{heading ? <h2>{heading}</h2> : <slot name="label" />}</div>
+  <div class="row-body"><slot /></div>
+</section>

@@ -1,0 +1,147 @@
+/* Colors come from the cover art of DevOps for Data Science: ink, ice and rust. */
+:root {
+  color-scheme: light dark;
+  --ink: #021429;
+  --ice: #a9cbe4;
+  --rust: #a3440f;
+  --bg: light-dark(#f1f6fa, #071b31);
+  --raised: light-dark(#fff, #0d2540);
+  --text: light-dark(#13263a, #e3ecf3);
+  --muted: light-dark(#51667a, #9db3c6);
+  --line: light-dark(#cbd9e4, #24405c);
+  --link: light-dark(#a3440f, #f2a173);
+  --display: 'Young Serif', Georgia, serif;
+  --sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --edge: clamp(1.25rem, 5vw, 5rem);
+  --label: 9rem;
+  --gap: clamp(1.5rem, 3vw, 3rem);
+  --measure: 40rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.1875rem/1.6 var(--sans); overflow-wrap: break-word; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.15; text-wrap: balance; }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; }
+p { margin: 0 0 1em; }
+img { max-width: 100%; height: auto; }
+cite { font-style: normal; font-weight: 700; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; }
+.skip { position: absolute; left: -999rem; z-index: 1; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem; }
+
+/* Masthead: ink panel beside the art, tall on the homepage and shorter elsewhere */
+.masthead { display: grid; grid-template-columns: minmax(0, 1fr) 22%; background: var(--ink); color: #fff; }
+.masthead-text { display: flex; flex-direction: column; padding: 1.75rem clamp(1.5rem, 4vw, 4rem) 3rem var(--edge); }
+.masthead a { color: inherit; }
+.masthead :focus-visible, footer :focus-visible { outline-color: var(--ice); }
+.art { width: 100%; height: 0; min-height: 100%; object-fit: cover; }
+nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; font-size: 1.0625rem; }
+.masthead nav a { text-decoration: none; color: var(--ice); }
+.masthead nav a:hover, .masthead nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+.masthead nav .name { color: #fff; font-weight: 700; margin-right: auto; }
+.statement { margin-top: auto; padding-top: 4.5rem; }
+.statement h1 { font-size: clamp(2.25rem, 4.4vw, 3.75rem); line-height: 1.08; }
+.statement p { margin: 1rem 0 0; max-width: 34em; }
+.statement .credential { color: var(--ice); font-size: 1.0625rem; }
+
+.home { grid-template-columns: minmax(0, 1fr) 38%; min-height: min(46rem, 92svh); }
+.home .masthead-text { padding-bottom: 3.5rem; }
+.home h1 { font-size: clamp(2.5rem, 5.6vw, 5.25rem); line-height: 1.04; margin-bottom: 1.75rem; }
+.home .statement p { font-size: 1.375rem; line-height: 1.45; max-width: 27em; }
+.home .statement .credential { font-size: 1.0625rem; }
+.masthead .button { display: inline-block; margin-top: 1.75rem; padding: 0.7rem 1.25rem; background: var(--ice); color: var(--ink); font-weight: 650; text-decoration: none; border-radius: 3px; }
+.masthead .button:hover { background: #fff; }
+
+/* Homepage bands */
+.band { padding: clamp(3.5rem, 8vw, 7rem) var(--edge); }
+.band h2 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.08; margin-bottom: 1.25rem; }
+.band .big { font-size: clamp(2.25rem, 5.4vw, 4.75rem); max-width: 15em; }
+.big span { display: block; color: var(--muted); }
+.band p { max-width: 34em; }
+.band > :last-child, .band div > :last-child { margin-bottom: 0; }
+.split { display: grid; gap: clamp(1.5rem, 6vw, 6rem); align-items: center; }
+.split h2:first-child:not(div h2) { margin: 0; }
+.book { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); }
+.book img { display: block; width: 100%; box-shadow: 0 1.25rem 2.5rem -1rem rgb(2 20 41 / 0.5); }
+.even { grid-template-columns: 3fr 2fr; }
+.raised { background: var(--raised); }
+.rust { background: var(--rust); color: #fff; }
+.rust a { color: #fff; }
+
+/* Inner pages: a label column beside the content */
+.inner { padding: 3.5rem var(--edge) 5rem; }
+.row { display: grid; grid-template-columns: var(--label) minmax(0, var(--measure)); gap: var(--gap); padding: 1.5rem 0; border-top: 1px solid var(--line); max-width: calc(var(--label) + var(--gap) + var(--measure)); }
+.inner > .row:first-child { border-top: 0; padding-top: 0; }
+.row-label, .row-label h2 { font: 650 1.0625rem/1.6 var(--sans); letter-spacing: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.row-label img { display: block; border-radius: 3px; }
+.row-body > :last-child { margin-bottom: 0; }
+.item + .item { margin-top: 1.5rem; }
+.item h3 { font: 400 1.4375rem/1.25 var(--display); }
+.item p { margin: 0.3rem 0 0; }
+.book-item { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1.25rem; align-items: center; }
+.book-item img { display: block; }
+.career { grid-template-columns: var(--label) minmax(0, 1.5fr) minmax(0, 1fr); max-width: 68rem; }
+.jobs { font-size: 1.0625rem; line-height: 1.45; }
+.jobs li + li { margin-top: 0.75rem; }
+.jobs a { font-weight: 650; }
+.jobs span { display: block; color: var(--muted); }
+.plain { list-style: none; margin: 0; padding: 0; }
+.meta { font-size: 1.0625rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; }
+.item .meta { color: var(--muted); }
+.indent, article { margin-left: calc(var(--label) + var(--gap)); max-width: var(--measure); }
+h2.indent { font-size: 1.875rem; margin-top: 2rem; margin-bottom: 1.25rem; }
+p.indent { margin-top: 1.5rem; }
+
+/* Articles: asides sit in the label column */
+.notice { background: var(--raised); border: 1px solid var(--line); padding: 0.75rem 1rem; border-radius: 3px; font-size: 1.0625rem; }
+.prose h2, .prose h3, .prose h4 { margin: 2em 0 0.6em; }
+.prose > h2:first-child { margin-top: 0; }
+.prose h2 { font-size: 1.875rem; }
+.prose h3 { font: 400 1.4375rem/1.25 var(--display); }
+.prose h4 { font-size: 1.1875rem; }
+.prose li + li { margin-top: 0.4em; }
+.prose ul, .prose ol { padding-left: 1.4em; margin: 0 0 1em; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 3rem 0; }
+.prose blockquote { margin: 1.5em 0; padding-left: 1.25rem; border-left: 1px solid var(--line); color: var(--muted); }
+.prose code { font: 0.875em var(--mono); background: var(--raised); padding: 0.1em 0.3em; border-radius: 3px; }
+.prose pre { padding: 1rem; border-radius: 3px; overflow-x: auto; border: 1px solid var(--line); line-height: 1.5; }
+.prose pre code { background: none; padding: 0; }
+.prose p > img { background: #fff; border-radius: 3px; }
+.prose aside { float: left; clear: left; width: var(--label); margin: 0.2rem 0 1rem calc(-1 * (var(--label) + var(--gap))); font-size: 1rem; line-height: 1.5; color: var(--muted); }
+.prose aside :last-child { margin-bottom: 0; }
+.footnotes { margin-top: 3rem; border-top: 1px solid var(--line); font-size: 1.0625rem; }
+.footnotes ol { margin-top: 1.5rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+footer { background: var(--ink); color: #fff; padding: 3.5rem var(--edge); }
+footer a { color: inherit; }
+footer p { font-size: 1.125rem; max-width: 34em; }
+footer .credit { color: var(--ice); font-size: 1rem; margin: 2rem 0 0; }
+
+@media (prefers-color-scheme: dark) {
+  .astro-code, .astro-code span { color: var(--shiki-dark) !important; background-color: var(--shiki-dark-bg) !important; }
+}
+
+@media (max-width: 52rem) {
+  .masthead, .home { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .masthead-text, .home .masthead-text { padding: 1.25rem var(--edge) 2rem; }
+  nav { gap: 0.25rem 1.25rem; }
+  .masthead nav .name { width: 100%; }
+  .statement { padding-top: 2.5rem; }
+  .home .statement p { font-size: 1.25rem; }
+  .home .statement .credential { font-size: 1.0625rem; }
+  .art { height: 4.5rem; min-height: 0; }
+  .home .art { height: 15rem; }
+  .book, .even { grid-template-columns: minmax(0, 1fr); }
+  .cover { width: 11rem; }
+  .inner { padding: 2.5rem var(--edge) 4rem; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .jobs { margin-top: 0.75rem; }
+  .row.first { gap: 1.25rem; }
+  .indent, article { margin-left: 0; }
+  .prose aside { float: none; width: auto; margin: 1.5em 0; padding: 0.75rem 1rem; background: var(--raised); border-radius: 3px; }
+}

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Row from '../components/Row.astro';
+import WritingItem from '../components/WritingItem.astro';
+import { archivedWriting, isoDate } from '../site';
+
+const items = await archivedWriting();
+const standalone = items.filter((i) => !i.data.series);
+const series = [...new Set(items.flatMap((i) => i.data.series ?? []))].map((name) => ({
+  name,
+  // A series reads in order, so oldest first.
+  posts: items.filter((i) => i.data.series === name).reverse(),
+}));
+---
+
+<Base title="Archive" description="Older posts by Alex K Gold, mostly about R.">
+  <Fragment slot="header">
+    <h1>Archive</h1>
+    <p>Older posts, mostly about R, kept for reference.</p>
+  </Fragment>
+  {
+    standalone.map((item) => (
+      <Row>
+        <time slot="label" datetime={isoDate(item.data.date)}>{item.data.date.getUTCFullYear()}</time>
+        <WritingItem item={item} />
+      </Row>
+    ))
+  }
+  {series.map(({ name, posts }) => <Row heading={name}>{posts.map((item) => <WritingItem item={item} />)}</Row>)}
+</Base>

@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  item: CollectionEntry<'writing'>;
+}
+const { item } = Astro.props;
+const { title, description, external } = item.data;
+---
+
+<div class="item">
+  <h3><a href={external ?? `/${item.id}/`}>{title}</a></h3>
+  <p>{description}</p>
+</div>

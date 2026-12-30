@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { formatDate, isoDate } from '../site';
+
+export async function getStaticPaths() {
+  const items = await getCollection('writing', (w) => !w.data.external);
+  return items.map((item) => ({ params: { path: item.id }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { title, description, date, archived } = item.data;
+const { Content } = await render(item);
+---
+
+<Base title={title} description={description} article>
+  <Fragment slot="header">
+    <h1>{title}</h1>
+    <p class="credential"><time datetime={isoDate(date)}>{formatDate(date)}</time></p>
+  </Fragment>
+  <article>
+    {
+      archived && (
+        <p class="notice">
+          This is an older post, kept for reference. See <a href="/writing/">Writing</a> for newer work.
+        </p>
+      )
+    }
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

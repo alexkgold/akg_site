@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import cover from '../assets/cover.jpg';
+import Base from '../layouts/Base.astro';
+import Row from '../components/Row.astro';
+import WritingItem from '../components/WritingItem.astro';
+import { currentWriting, isoDate, links } from '../site';
+
+const writing = await currentWriting();
+---
+
+<Base title="Writing" description="Essays and posts by Alex K Gold.">
+  <Fragment slot="header">
+    <h1>Writing</h1>
+    <p>
+      New writing goes out in my newsletter, <a href={links.substack}><em>Seeking Solutions</em></a>.
+    </p>
+  </Fragment>
+  <Row>
+    <time slot="label" datetime="2024">2024</time>
+    <div class="item book-item">
+      <a href={links.book} tabindex="-1" aria-hidden="true"><Image src={cover} alt="" width={112} densities={[1, 2]} loading="eager" /></a>
+      <div>
+        <h3><a href={links.book}>DevOps for Data Science</a></h3>
+        <p>My book on getting data science work off your laptop and into production. Free online, or in print.</p>
+      </div>
+    </div>
+  </Row>
+  {
+    writing.map((item) => (
+      <Row>
+        <time slot="label" datetime={isoDate(item.data.date)}>{item.data.date.getUTCFullYear()}</time>
+        <WritingItem item={item} />
+      </Row>
+    ))
+  }
+  <p class="indent meta"><a href="/archive/">Archive of older posts, mostly about R</a></p>
+</Base>

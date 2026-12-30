@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Row from '../components/Row.astro';
+import Talk from '../components/Talk.astro';
+import { allTalks, links } from '../site';
+
+const talks = await allTalks();
+const years = [...new Set(talks.map((t) => t.data.date.getUTCFullYear()))];
+---
+
+<Base title="Speaking" description="Talks, webinars and podcasts by Alex K Gold.">
+  <Fragment slot="header">
+    <h1>Speaking</h1>
+    <p>
+      Talks, webinars, and podcasts. More slides are on <a href={links.speakerdeck}>Speaker Deck</a>, and demo code is on
+      <a href={links.github}>GitHub</a>.
+    </p>
+  </Fragment>
+  {
+    years.map((year) => (
+      <Row heading={String(year)}>
+        <ul class="plain">
+          {talks.filter((t) => t.data.date.getUTCFullYear() === year).map((talk) => <Talk talk={talk} />)}
+        </ul>
+      </Row>
+    ))
+  }
+</Base>
