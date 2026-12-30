@@ -1,54 +1,86 @@
 ---
 import { Image } from 'astro:assets';
-import me from '../assets/me.png';
+import me from '../assets/me.jpg';
 import Base from '../layouts/Base.astro';
-import Row from '../components/Row.astro';
 import { links } from '../site';
 
-const history = [
-  { years: '2026–now', place: 'Anaconda', role: 'Senior Director, Technical Solutions' },
-  { years: '2025–2026', place: 'Kilo', role: 'Head of Sales + Customer Experience, until Anaconda acquired Kilo' },
-  { years: '2025', place: 'causaLens', role: 'Value Engineer' },
-  { years: '2019–2025', place: 'Posit (formerly RStudio)', role: 'Solutions Engineer, then leading Solutions Engineering and Support' },
-  { years: '2017–2019', place: 'Booz Allen Hamilton', role: 'Data science and management' },
-  { years: '2016–2017', place: 'Analyst Institute', role: 'Data science' },
-  { years: '2015–2016', place: 'Brookings Institution', role: 'Think tank research' },
-  { years: '2013–2015', place: 'Bipartisan Policy Center', role: 'Think tank research' },
-  { years: '2012–2013', place: 'Duke University', role: 'MA in economics, PhD dropout', link: '/posts/2022-09-16-phd-dropout/' },
-  { years: '2010–2012', place: 'Brookings Institution', role: 'Center on Children and Families' },
-  { years: '2006–2010', place: 'Wesleyan University', role: 'BA' },
+const stages = [
+  {
+    years: '2010–2016',
+    title: 'First, policy',
+    story:
+      'I started in think tanks, including a stretch helping a commission of former senators and Social Security commissioners agree on how to improve retirement savings. Between jobs, I <a href="/posts/2022-09-16-phd-dropout/">dropped out of an economics PhD</a>.',
+    jobs: [
+      { company: 'Brookings Institution', url: 'https://www.brookings.edu/', role: 'Research Assistant, later Research Associate' },
+      { company: 'Bipartisan Policy Center', url: 'https://bipartisanpolicy.org/', role: 'Senior Policy Analyst' },
+    ],
+  },
+  {
+    years: '2016–2019',
+    title: 'Then, data',
+    story: 'I tested which kinds of voter outreach worked, then led a data science team.',
+    jobs: [
+      { company: 'Analyst Institute', url: 'https://analystinstitute.org/', role: 'Senior Analyst' },
+      { company: 'Booz Allen Hamilton', url: 'https://www.boozallen.com/', role: 'Manager, Data Science' },
+    ],
+  },
+  {
+    years: '2019–now',
+    title: 'Now, the people using it',
+    story:
+      'I started as a solutions engineer helping customers run data science tools, and ended up leading the teams that do it. Then I moved to AI, first at startups and now at the company that acquired one of them.',
+    jobs: [
+      { company: 'Posit (formerly RStudio)', url: 'https://posit.co/', role: 'Solutions Engineer, up to Director of Solutions Engineering + Support' },
+      { company: 'causaLens', url: 'https://causalens.com/', role: 'Value Engineer' },
+      { company: 'Kilo', url: 'https://kilo.ai/', role: 'Head of Sales + Customer Experience' },
+      { company: 'Anaconda', url: 'https://www.anaconda.com/', role: 'Senior Director, Technical Solutions' },
+    ],
+  },
 ];
 ---
 
 <Base title="About" description="About Alex K Gold, Senior Director of Technical Solutions at Anaconda.">
-  <div class="row intro">
-    <div class="row-label"><Image src={me} alt="Alex K Gold" width={144} densities={[1, 2]} loading="eager" /></div>
+  <Fragment slot="header">
+    <h1>About me</h1>
+    <p>
+      I’m the Senior Director of Technical Solutions at Anaconda, where I lead support, sales engineering, and technical
+      account management.
+    </p>
+  </Fragment>
+
+  <div class="row first">
+    <div class="row-label"><Image src={me} alt="Alex K Gold" width={144} densities={[1, 2]} loading="eager" decoding="sync" /></div>
     <div class="row-body">
-      <h1>About me</h1>
       <p>
-        I’m the Senior Director of Technical Solutions at Anaconda, where I lead support, sales engineering, and
-        technical account management.
+        I’ve spent my career where new technology meets the people who have to adopt it. I explain it plainly, and I build
+        the teams that help customers get real use out of it.
       </p>
       <p>
         Outside of work, I’m a life-long martial arts enthusiast (Tang Soo Do, Small Circle Jujitsu, and Tai Chi). I
-        also love handstands, and I’m very into home improvement.
-      </p>
-      <p class="meta">
-        <a href={links.substack}>Newsletter</a> <a href={links.github}>GitHub</a> <a href={links.linkedin}>LinkedIn</a>
+        live in Silver Spring, MD with my wife, son, and our dog, Jyn.
       </p>
     </div>
   </div>
 
-  <h2 class="section-title">Where I’ve been</h2>
+  <h2 class="indent">How I got here</h2>
   {
-    history.map(({ years, place, role, link }) => (
-      <Row>
-        <span slot="label">{years}</span>
+    stages.map(({ years, title, story, jobs }) => (
+      <section class="row career">
+        <div class="row-label">{years}</div>
         <div class="item">
-          <h3>{place}</h3>
-          <p>{link ? <a href={link}>{role}</a> : role}</p>
+          <h3>{title}</h3>
+          <p set:html={story} />
         </div>
-      </Row>
+        <ul class="plain jobs">
+          {jobs.map(({ company, url, role }) => (
+            <li>
+              <a href={url}>{company}</a>
+              <span>{role}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
     ))
   }
+  <p class="indent meta"><a href={links.linkedin}>Full work history on LinkedIn</a></p>
 </Base>

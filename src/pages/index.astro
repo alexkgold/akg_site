@@ -1,61 +1,63 @@
 ---
 import { Image } from 'astro:assets';
-import me from '../assets/me.png';
+import cover from '../assets/cover.jpg';
 import Base from '../layouts/Base.astro';
-import Row from '../components/Row.astro';
-import Talk from '../components/Talk.astro';
-import WritingItem from '../components/WritingItem.astro';
-import { allTalks, currentWriting, links } from '../site';
-
-const writing = await currentWriting();
-// Lead with the essay, then the rest, newest first.
-const selected = [...writing.filter((w) => w.data.kind === 'essay'), ...writing.filter((w) => w.data.kind !== 'essay')].slice(0, 3);
-const talks = (await allTalks()).slice(0, 3);
+import { links } from '../site';
 ---
 
-<Base>
-  <div class="row intro">
-    <div class="row-label"><Image src={me} alt="Alex K Gold" width={144} densities={[1, 2]} loading="eager" /></div>
-    <div class="row-body">
-      <h1>Hi, I’m Alex.</h1>
+<Base home>
+  <Fragment slot="header">
+    <h1>New technology only matters if people can use it.</h1>
+    <p>
+      I’m Alex Gold. I build and lead the teams that help people put it to work.
+    </p>
+    <p class="credential"><a href="/about/">Senior Director of Technical Solutions at Anaconda</a></p>
+    <a class="button" href={links.book}>Read my book for free</a>
+  </Fragment>
+
+  <section class="band split book">
+    <a class="cover" href={links.book} tabindex="-1" aria-hidden="true">
+      <Image src={cover} alt="" width={340} densities={[1, 2]} />
+    </a>
+    <div>
+      <h2>Learn what IT already knows.</h2>
       <p>
-        I’m the Senior Director of Technical Solutions at Anaconda, where I lead support, sales engineering, and
-        technical account management.
+        <cite>DevOps for Data Science</cite> is my book for data scientists who need their work to run somewhere other than
+        their own laptop, and who need to get along with the people who run the servers.
       </p>
+      <p><a href={links.book}>Read it free online, or find a print copy</a></p>
+    </div>
+  </section>
+
+  <section class="band raised">
+    <h2 class="big">
+      <span>I read the management books.</span>
+      It turned out management was a craft.
+    </h2>
+    <p>
+      <cite>Managing the First Year</cite> is an essay about my first 18 months running a data science team, including the
+      mistake that interrupted my honeymoon.
+    </p>
+    <p><a href="/mfy/">Read the essay</a></p>
+  </section>
+
+  <section class="band split even">
+    <h2>Teams need experts, not wizards.</h2>
+    <div>
       <p>
-        I share what I learn online: a book on DevOps for data scientists, essays on managing people and changing
-        course, and talks. My newsletter, <a href={links.substack}><em>Seeking Solutions</em></a>, is about customer
-        engineering, leadership, and how AI is (and isn’t) changing it all.
+        I once built my team a clever set of tools that nobody used. This post is about what I should have built. The
+        examples are in R, but the lesson applies to any internal tool.
       </p>
-      <p class="meta"><a href={links.github}>GitHub</a> <a href={links.linkedin}>LinkedIn</a></p>
+      <p><a href="/posts/2020-12-02-practical-package-patterns/">Read the post</a></p>
     </div>
-  </div>
+  </section>
 
-  <Row heading="Newsletter">
-    <div class="item">
-      <h3><a href={links.substack}>Seeking Solutions</a></h3>
-      <p>Customer engineering, leadership, and how AI is (and isn’t) changing it all.</p>
-      <p class="meta"><a href={links.substack}>Subscribe on Substack</a></p>
+  <section class="band split even rust">
+    <h2>Everything you never wanted to know about auth</h2>
+    <div>
+      <p>A talk for people who would rather be doing anything else. R Gov, 2024.</p>
+      <p><a href="https://www.youtube.com/watch?v=GyWoiaAgsbU">Watch the talk</a></p>
+      <p><a href="/speaking/">See all talks</a></p>
     </div>
-  </Row>
-
-  <Row heading="Book">
-    <div class="item">
-      <h3><a href={links.book}>DevOps for Data Science</a></h3>
-      <p>
-        Lessons for data scientists from DevOps, how to manage your own server-based data science platform, and how to
-        work with IT at your organization.
-      </p>
-      <p class="meta"><a href={links.book}>Read free online or find a print copy</a></p>
-    </div>
-  </Row>
-
-  <Row heading="Writing">
-    {selected.map((item) => <WritingItem item={item} />)}
-  </Row>
-
-  <Row heading="Talks">
-    <ul class="plain">{talks.map((talk) => <Talk talk={talk} />)}</ul>
-    <p class="meta"><a href="/speaking/">All talks</a></p>
-  </Row>
+  </section>
 </Base>

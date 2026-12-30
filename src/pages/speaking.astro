@@ -9,11 +9,13 @@ const years = [...new Set(talks.map((t) => t.data.date.getUTCFullYear()))];
 ---
 
 <Base title="Speaking" description="Talks, webinars and podcasts by Alex K Gold.">
-  <h1 class="page-title">Speaking</h1>
-  <p class="lede">
-    Talks, webinars, and podcasts. More slides are on <a href={links.speakerdeck}>Speaker Deck</a>, and demo code is on
-    <a href={links.github}>GitHub</a>.
-  </p>
+  <Fragment slot="header">
+    <h1>Speaking</h1>
+    <p>
+      Talks, webinars, and podcasts. More slides are on <a href={links.speakerdeck}>Speaker Deck</a>, and demo code is on
+      <a href={links.github}>GitHub</a>.
+    </p>
+  </Fragment>
   {
     years.map((year) => (
       <Row heading={String(year)}>

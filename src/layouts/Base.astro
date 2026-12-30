@@ -1,21 +1,28 @@
 ---
+import '@fontsource/young-serif/latin-400.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
 import '../styles/global.css';
+import { Image } from 'astro:assets';
+// Art by Larry Gold, used with his permission. Cropped from the book cover; swap in the original file when we have it.
+import art from '../assets/art.jpg';
 import { links, site } from '../site';
 
 interface Props {
   title?: string;
   description?: string;
   article?: boolean;
+  home?: boolean;
 }
-const { title, description = site.description, article = false } = Astro.props;
+const { title, description = site.description, article = false, home = false } = Astro.props;
 const fullTitle = title ? `${title} | ${site.title}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const isMissingPage = Astro.url.pathname.startsWith('/404');
 
 const nav = [
   { href: '/writing/', text: 'Writing' },
   { href: '/speaking/', text: 'Speaking' },
   { href: '/about/', text: 'About' },
-  { href: links.substack, text: 'Newsletter' },
 ];
 ---
 
@@ -25,9 +32,10 @@ const nav = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#021429" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {Astro.url.pathname.startsWith('/404') ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {isMissingPage ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={site.title} href="/index.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -40,24 +48,42 @@ const nav = [
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="site-name" href="/">{site.title}</a>
-      <nav aria-label="Main">
-        {
-          nav.map(({ href, text }) => (
-            <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
-              {text}
-            </a>
-          ))
-        }
-      </nav>
+    <header class:list={['masthead', { home }]}>
+      <div class="masthead-text">
+        <nav aria-label="Main">
+          <a class="name" href="/">{site.title}</a>
+          {
+            nav.map(({ href, text }) => (
+              <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+                {text}
+              </a>
+            ))
+          }
+        </nav>
+        <div class="statement"><slot name="header" /></div>
+      </div>
+      <Image
+        class="art"
+        src={art}
+        alt=""
+        widths={[480, 954]}
+        sizes={home ? '(max-width: 52rem) 100vw, 40vw' : '(max-width: 52rem) 100vw, 24vw'}
+        loading="eager"
+        decoding="sync"
+      />
     </header>
-    <main id="main"><slot /></main>
-    <footer class="site-footer">
-      <a href={links.substack}>Seeking Solutions on Substack</a>
-      <a href={links.github}>GitHub</a>
-      <a href={links.linkedin}>LinkedIn</a>
-      <a href="/index.xml">RSS</a>
+    <main id="main" class:list={{ inner: !home }}><slot /></main>
+    <footer>
+      <p>
+        I also write <a href={links.substack}>Seeking Solutions</a>, a newsletter on customer engineering, leadership, and
+        how AI is (and isn’t) changing it all.
+      </p>
+      <p class="meta">
+        <a href={links.github}>GitHub</a>
+        <a href={links.linkedin}>LinkedIn</a>
+        <a href="/index.xml">RSS</a>
+      </p>
+      <p class="credit">Artwork by Larry Gold</p>
     </footer>
   </body>
 </html>
