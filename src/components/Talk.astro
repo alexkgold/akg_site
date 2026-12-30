@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, isoDate } from '../site';
+interface Props {
+  talk: CollectionEntry<'talks'>;
+}
+const { date, title, event, slides, code, video } = Astro.props.talk.data;
+const resources = [
+  { text: 'Video', href: video },
+  { text: 'Slides', href: slides },
+  { text: 'Code', href: code },
+].filter((r) => r.href);
+---
+
+<li class="item">
+  <h3>{title}</h3>
+  <p class="meta">
+    {event && <span>{event}</span>}
+    <time datetime={isoDate(date)}>{formatDate(date)}</time>
+    {resources.map(({ text, href }) => <a href={href} aria-label={`${text}: ${title}`}>{text}</a>)}
+  </p>
+</li>

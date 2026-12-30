@@ -1,0 +1,95 @@
+# One entry per talk. The key just has to be unique.
+# date and title are required; event, slides, code and video are optional.
+2024-10-30-auth:
+  date: 2024-10-30
+  event: R Gov
+  title: Everything You Never Wanted to Know About Auth
+  video: https://www.youtube.com/watch?v=GyWoiaAgsbU
+2024-10-22-knn:
+  date: 2024-10-22
+  title: Ken's Nearest Neighbors Podcast
+  video: https://lnkd.in/gcgseF2Y
+2024-09-05-hangout:
+  date: 2024-09-05
+  title: Posit Data Science Hangout
+  video: https://youtu.be/9Nqfyv9Qyr4
+2023-10-19-logging:
+  date: 2023-10-19
+  event: DCR
+  title: Learn to Love Logging
+  slides: https://docs.google.com/presentation/d/1XUFEecBqusYyF4nDfDxSOVUjYjnb4BCtULYg6mZgRQ0/edit
+  video: https://www.youtube.com/watch?v=WB1Ob_2ccG8&list=PLlzRFZmxVl9SMqlb4nCaeKonHRyGZfrn9&index=8
+2021-12-09-r-tifacts:
+  date: 2021-12-09
+  event: DCR
+  title: Reliably Reproducible R-Tifacts
+  slides: https://docs.google.com/presentation/d/1NvL11GwM_B17BfFf8Xhg8VNT0cQx9Kzpy5_C3MJ6zo0/edit
+  video: https://youtu.be/-6TlzhRA9vA
+2021-07-07-user:
+  date: 2021-07-07
+  event: UseR 2021
+  title: Reliably Reproducible Product Packages
+  slides: https://docs.google.com/presentation/d/1a7YvEsknIcOAUJGskjW-jooW-A4ochg12k7iS5WpwAs/edit
+2021-02-17-packages:
+  date: 2021-02-17
+  event: RStudio Webinar
+  title: Managing Packages for Open Source Data Science
+  video: https://posit.co/resources/videos/managing-packages-for-open-source-data-science
+2020-12-03-package-patterns:
+  date: 2020-12-03
+  event: DCR
+  title: Powerful Package Patterns
+  slides: https://docs.google.com/presentation/d/1eJFTvWB1svlSdUsv_-3h2-665VnCMz8Cya7MlOjTnwQ/edit
+2020-07-28-remote-team:
+  date: 2020-07-28
+  event: RStudio Webinar
+  title: Growing a Remote Data Science Team
+  slides: https://docs.google.com/presentation/d/15rHvguWGVQ6elrw9G2CnJOasKvBS1TliEEDA931ZSVs/edit
+  video: https://posit.co/resources/videos/enabling-remote-data-science-teams
+2020-06-17-erum:
+  date: 2020-06-17
+  event: e-RUM
+  title: Design Patterns for Big Shiny Apps
+  slides: https://docs.google.com/presentation/d/1mAAU0sw7GIVwOeGVsvdZCWA86mHhu-GZgkjYgreqmBk/edit
+  code: https://github.com/alexkgold/erum-big-shiny
+  video: https://youtu.be/NwVOvfpGq4o
+2020-03-28-satrdays:
+  date: 2020-03-28
+  event: DC SatRDays
+  title: Break Up Shiny Apps
+  slides: https://docs.google.com/presentation/d/1PJT0LfTAMz_6GCyLxMnPDAWqKmzWJKCOfcXosH-jEVk/edit
+  code: https://github.com/alexkgold/shiny_break_up_satrday
+2020-01-03-rstudio-conf:
+  date: 2020-01-03
+  event: RStudio::conf(2020)
+  title: Deploying End-to-End Data Science with Shiny, Plumber, and Pins
+  slides: https://github.com/alexkgold/rsconf2020-deployment/blob/master/RStudio%20Conf%202020%20Talk.pdf
+  code: https://github.com/alexkgold/rsconf2020-deployment
+  video: https://posit.co/resources/videos/deploying-end-to-end-data-science-with-shiny-plumber-and-pins
+2019-11-14-london:
+  date: 2019-11-14
+  event: Big Data London 2019
+  title: "Big Data and R: Databases"
+  slides: https://speakerdeck.com/akgold/r-and-big-data-databases
+  code: https://github.com/alexkgold/bdl_2019
+  video: https://www.youtube.com/watch?v=GQcEnlz3jrI
+2019-09-17-linear-models:
+  date: 2019-09-17
+  event: DC Data Science Meetup
+  title: Love for Linear Models
+  slides: https://speakerdeck.com/akgold/love-for-linear-models
+2019-09-17-reproducible:
+  date: 2019-09-17
+  event: Webinar
+  title: Reproducible Data Science
+  slides: https://speakerdeck.com/akgold/2019-09-17-creating-reproducible-data-science
+2019-06-12-toronto:
+  date: 2019-06-12
+  event: Big Data Toronto 2019
+  title: Big Data and R, Spark
+  slides: https://speakerdeck.com/akgold/2019-06-12-big-data-toronto-spark
+  code: https://github.com/alexkgold/big_data_2019
+2019-05-21-software-engineering:
+  date: 2019-05-21
+  title: Data Scientists Doing Software Engineering
+  slides: https://speakerdeck.com/akgold/2019-05-21-data-scientists-and-software-engineering

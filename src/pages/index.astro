@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import me from '../assets/me.png';
+import Base from '../layouts/Base.astro';
+import Row from '../components/Row.astro';
+import Talk from '../components/Talk.astro';
+import WritingItem from '../components/WritingItem.astro';
+import { allTalks, currentWriting, links } from '../site';
+
+const writing = await currentWriting();
+// Lead with the essay, then the rest, newest first.
+const selected = [...writing.filter((w) => w.data.kind === 'essay'), ...writing.filter((w) => w.data.kind !== 'essay')].slice(0, 3);
+const talks = (await allTalks()).slice(0, 3);
+---
+
+<Base>
+  <div class="row intro">
+    <div class="row-label"><Image src={me} alt="Alex K Gold" width={144} densities={[1, 2]} loading="eager" /></div>
+    <div class="row-body">
+      <h1>Hi, I’m Alex.</h1>
+      <p>
+        I’m the Senior Director of Technical Solutions at Anaconda, where I lead support, sales engineering, and
+        technical account management.
+      </p>
+      <p>
+        I share what I learn online: a book on DevOps for data scientists, essays on managing people and changing
+        course, and talks. My newsletter, <a href={links.substack}><em>Seeking Solutions</em></a>, is about customer
+        engineering, leadership, and how AI is (and isn’t) changing it all.
+      </p>
+      <p class="meta"><a href={links.github}>GitHub</a> <a href={links.linkedin}>LinkedIn</a></p>
+    </div>
+  </div>
+
+  <Row heading="Newsletter">
+    <div class="item">
+      <h3><a href={links.substack}>Seeking Solutions</a></h3>
+      <p>Customer engineering, leadership, and how AI is (and isn’t) changing it all.</p>
+      <p class="meta"><a href={links.substack}>Subscribe on Substack</a></p>
+    </div>
+  </Row>
+
+  <Row heading="Book">
+    <div class="item">
+      <h3><a href={links.book}>DevOps for Data Science</a></h3>
+      <p>
+        Lessons for data scientists from DevOps, how to manage your own server-based data science platform, and how to
+        work with IT at your organization.
+      </p>
+      <p class="meta"><a href={links.book}>Read free online or find a print copy</a></p>
+    </div>
+  </Row>
+
+  <Row heading="Writing">
+    {selected.map((item) => <WritingItem item={item} />)}
+  </Row>
+
+  <Row heading="Talks">
+    <ul class="plain">{talks.map((talk) => <Talk talk={talk} />)}</ul>
+    <p class="meta"><a href="/speaking/">All talks</a></p>
+  </Row>
+</Base>

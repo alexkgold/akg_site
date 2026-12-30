@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import me from '../assets/me.png';
+import Base from '../layouts/Base.astro';
+import Row from '../components/Row.astro';
+import { links } from '../site';
+
+const history = [
+  { years: '2026–now', place: 'Anaconda', role: 'Senior Director, Technical Solutions' },
+  { years: '2025–2026', place: 'Kilo', role: 'Head of Sales + Customer Experience, until Anaconda acquired Kilo' },
+  { years: '2025', place: 'causaLens', role: 'Value Engineer' },
+  { years: '2019–2025', place: 'Posit (formerly RStudio)', role: 'Solutions Engineer, then leading Solutions Engineering and Support' },
+  { years: '2017–2019', place: 'Booz Allen Hamilton', role: 'Data science and management' },
+  { years: '2016–2017', place: 'Analyst Institute', role: 'Data science' },
+  { years: '2015–2016', place: 'Brookings Institution', role: 'Think tank research' },
+  { years: '2013–2015', place: 'Bipartisan Policy Center', role: 'Think tank research' },
+  { years: '2012–2013', place: 'Duke University', role: 'MA in economics, PhD dropout', link: '/posts/2022-09-16-phd-dropout/' },
+  { years: '2010–2012', place: 'Brookings Institution', role: 'Center on Children and Families' },
+  { years: '2006–2010', place: 'Wesleyan University', role: 'BA' },
+];
+---
+
+<Base title="About" description="About Alex K Gold, Senior Director of Technical Solutions at Anaconda.">
+  <div class="row intro">
+    <div class="row-label"><Image src={me} alt="Alex K Gold" width={144} densities={[1, 2]} loading="eager" /></div>
+    <div class="row-body">
+      <h1>About me</h1>
+      <p>
+        I’m the Senior Director of Technical Solutions at Anaconda, where I lead support, sales engineering, and
+        technical account management.
+      </p>
+      <p>
+        Outside of work, I’m a life-long martial arts enthusiast (Tang Soo Do, Small Circle Jujitsu, and Tai Chi). I
+        also love handstands, and I’m very into home improvement.
+      </p>
+      <p class="meta">
+        <a href={links.substack}>Newsletter</a> <a href={links.github}>GitHub</a> <a href={links.linkedin}>LinkedIn</a>
+      </p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Where I’ve been</h2>
+  {
+    history.map(({ years, place, role, link }) => (
+      <Row>
+        <span slot="label">{years}</span>
+        <div class="item">
+          <h3>{place}</h3>
+          <p>{link ? <a href={link}>{role}</a> : role}</p>
+        </div>
+      </Row>
+    ))
+  }
+</Base>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Row from '../components/Row.astro';
+import WritingItem from '../components/WritingItem.astro';
+import { currentWriting, isoDate, links } from '../site';
+
+const writing = await currentWriting();
+---
+
+<Base title="Writing" description="Essays and posts by Alex K Gold.">
+  <h1 class="page-title">Writing</h1>
+  <p class="lede">
+    New writing goes out in my newsletter, <a href={links.substack}><em>Seeking Solutions</em></a>. I also wrote a book,
+    <a href={links.book}><em>DevOps for Data Science</em></a>.
+  </p>
+  {
+    writing.map((item) => (
+      <Row>
+        <time slot="label" datetime={isoDate(item.data.date)}>{item.data.date.getUTCFullYear()}</time>
+        <WritingItem item={item} />
+      </Row>
+    ))
+  }
+  <p class="lede meta"><a href="/archive/">Archive of older posts, mostly about R</a></p>
+</Base>
